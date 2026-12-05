@@ -32,6 +32,7 @@ RUN docker-php-ext-install \
     ftp \
     gd \
     intl \
+    mbstring \
     pdo_mysql \
     pdo_sqlite \
     zip
