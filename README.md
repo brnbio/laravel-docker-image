@@ -149,6 +149,14 @@ docker run --rm -e TZ=UTC brainbo/laravel:8.6 date
 
 pcov is installed and enabled, so `php artisan test --coverage` or `vendor/bin/pest --coverage` work out of the box. Xdebug is not included.
 
+### Image size and security
+
+Build tools (gcc, make, autoconf, …) are removed after the PHP extensions are compiled, and Alpine's bundled npm is replaced with the latest npm release. This keeps the image small and reduces the number of known vulnerabilities. If you need to compile native extensions or node modules, install the tools in your own stage:
+
+```bash
+apk add --no-cache $PHPIZE_DEPS
+```
+
 ## Notes for PHP 8.6
 
 - The image is based on `php:8.6-nts-alpine`. Since 8.6 the plain `php:8.6-alpine` tag is thread-safe (ZTS); the NTS variant keeps the behaviour of earlier versions.
