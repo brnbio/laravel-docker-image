@@ -2,7 +2,8 @@
 
 A lightweight Alpine-based PHP image with everything needed to install, build and test Laravel applications in CI/CD pipelines (GitLab CI, GitHub Actions, …).
 
-Docker Hub: [brainbo/laravel](https://hub.docker.com/r/brainbo/laravel)
+- Docker Hub: [brainbo/laravel](https://hub.docker.com/r/brainbo/laravel)
+- Source: [brnbio/laravel-docker-image](https://github.com/brnbio/laravel-docker-image)
 
 ## Tags
 
@@ -169,4 +170,4 @@ GitHub Actions builds the image and pushes the tags listed above. A tag only tri
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/brnbio/laravel-docker-image/blob/8.6/LICENSE)

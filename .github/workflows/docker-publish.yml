@@ -47,3 +47,12 @@ jobs:
             ${{ env.IMAGE_NAME }}:latest
           cache-from: type=gha,scope=php-8.6
           cache-to: type=gha,mode=max,scope=php-8.6
+
+      - name: Update Docker Hub description
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ env.IMAGE_NAME }}
+          short-description: Alpine-based PHP image for building and testing Laravel apps in CI/CD
+          readme-filepath: ./README.md
