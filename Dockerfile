@@ -1,4 +1,4 @@
-FROM php:8.5-alpine
+FROM php:8.6-nts-alpine
 
 ENV TZ="Europe/Berlin"
 
@@ -36,7 +36,9 @@ RUN docker-php-ext-install \
     pdo_sqlite \
     zip
 
-RUN pecl install pcov \
-    && docker-php-ext-enable pcov
+COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
+
+# pcov has no PHP 8.6 compatible release yet, pin develop until one is tagged
+RUN pie install pecl/pcov:dev-develop#3795c08561d69ca7f55f693492de59a65a6a182d
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

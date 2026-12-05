@@ -7,7 +7,7 @@ Easy use in gitlab CI/CD pipelines.
 ## Modules
 
 - Composer 2
-- PHP 8.5
+- PHP 8.6
 
 ## Extensions
  

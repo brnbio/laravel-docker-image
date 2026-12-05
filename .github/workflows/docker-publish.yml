@@ -3,7 +3,7 @@ name: Build and Push Docker Image
 on:
   push:
     tags:
-      - '8.5.[0-9]+'
+      - '8.6.[0-9]+'
 
 env:
   IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/laravel
@@ -41,5 +41,6 @@ jobs:
           tags: |
             ${{ env.IMAGE_NAME }}:${{ steps.version.outputs.FULL }}
             ${{ env.IMAGE_NAME }}:${{ steps.version.outputs.MINOR }}
-          cache-from: type=gha,scope=php-8.5
-          cache-to: type=gha,mode=max,scope=php-8.5
+            ${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha,scope=php-8.6
+          cache-to: type=gha,mode=max,scope=php-8.6
